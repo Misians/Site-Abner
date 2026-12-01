@@ -1,8 +1,9 @@
-// ThemeContext.tsx
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
 
+export type Theme = 'light' | 'dark';
+
 interface ThemeContextProps {
-  theme: string;
+  theme: Theme;
   toggleTheme: () => void;
 }
 
@@ -16,15 +17,22 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<string>(localStorage.getItem('theme') || 'light');
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return 'light';
+  });
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', next);
+      return next;
+    });
   };
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
     document.body.className = theme;
   }, [theme]);
 

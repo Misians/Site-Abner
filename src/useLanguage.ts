@@ -1,8 +1,10 @@
 import { createContext, useContext } from 'react';
 
+export type Language = 'pt' | 'en';
+
 export type LanguageContextType = {
-  language: string;
-  setLanguage: (language: string) => void;
+  language: Language;
+  setLanguage: (language: Language) => void;
 };
 
 export const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
